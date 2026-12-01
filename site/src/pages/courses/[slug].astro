@@ -50,11 +50,23 @@ const lessonsTotal = course.totals?.lessons || (course.nLessons ? `${course.nLes
         <span class="icon">🎬</span>
         <div>
           <h4>ویدیوهای این دوره</h4>
-          <p>
-            {course.videoUrl
-              ? <a href={course.videoUrl} target="_blank" rel="noopener">مشاهده ویدیوهای دوره در یوتیوب</a>
-              : 'ویدیوهای این دوره به‌زودی روی کانال یوتیوب گالنی منتشر می‌شود.'}
-          </p>
+          {course.videoUrl ? (
+            course.videoEmbed ? (
+              <div class="yt-embed">
+                <iframe
+                  src={course.videoEmbed}
+                  title={`ویدیوهای دوره ${course.title}`}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen></iframe>
+              </div>
+            ) : (
+              <p><a href={course.videoUrl} target="_blank" rel="noopener">مشاهده ویدیوهای دوره در یوتیوب ↗</a></p>
+            )
+          ) : (
+            <p>ویدیوهای این دوره به‌تدریج در کانال یوتیوب گالنی منتشر می‌شود. سوال یا پیشنهادی دارید؟ <a href="https://t.me/galleny_support1" target="_blank" rel="noopener">به پشتیبانی پیام دهید</a>.</p>
+          )}
         </div>
       </div>
 

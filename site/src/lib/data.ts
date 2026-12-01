@@ -20,7 +20,7 @@ export interface Course {
   categories: { id: number; name: string; slug: string; url: string }[];
   tags: string[]; author: string; instructors: string[];
   sections: Section[]; totals: { lessons: string; duration: string };
-  nLessons: number; thumb: string; date: string; videoUrl: string;
+  nLessons: number; thumb: string; date: string; videoUrl: string; videoEmbed: string;
 }
 export interface Post {
   id: number; slug: string; url: string; title: string; excerpt: string; content: string;
