@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { posts } from '../lib/data';
+
+export async function getStaticPaths() {
+  return posts.map(post => ({ params: { postSlug: decodeURIComponent(post.slug) }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: any };
+const dateFa = post.date ? new Date(post.date).toLocaleDateString('fa-IR') : '';
+const crumbs = [{ name: 'بلاگ', url: '/blog/' }, { name: post.title }];
+---
+
+<Base title={post.title} description={post.excerpt} canonical={post.url}>
+  <Breadcrumb crumbs={crumbs} />
+  <section class="archive-head">
+    <div class="container">
+      <h1 style="font-size:24px;line-height:1.8">{post.title}</h1>
+      <p>🗓 {dateFa} {post.author && `— ✍️ ${post.author}`}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container" style="max-width:860px">
+      <article class="prose" set:html={post.content} />
+    </div>
+  </section>
+</Base>

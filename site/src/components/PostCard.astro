@@ -1,0 +1,21 @@
+---
+// Blog post card
+import type { Post } from '../lib/data';
+const { post } = Astro.props as { post: Post };
+const dateFa = post.date ? new Date(post.date).toLocaleDateString('fa-IR') : '';
+---
+
+<div class="card">
+  <div class="card-media">
+    {post.thumb
+      ? <img src={post.thumb} alt={post.title} loading="lazy" width="480" height="270" onerror="this.style.display='none'" />
+      : <div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:40px;background:var(--bg-soft)">📝</div>}
+  </div>
+  <div class="card-body">
+    <h3><a href={post.url}>{post.title}</a></h3>
+    <div class="card-meta">
+      <span>🗓 {dateFa}</span>
+      {post.author && <span>✍️ {post.author}</span>}
+    </div>
+  </div>
+</div>

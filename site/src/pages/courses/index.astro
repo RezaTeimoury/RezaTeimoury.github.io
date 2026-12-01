@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import CourseCard from '../../components/CourseCard.astro';
+import { courses, categories } from '../../lib/data';
+---
+
+<Base title="همه دوره‌های آموزشی" description="فهرست کامل دوره‌های آموزشی رایگان گالنی در حوزه تصویربرداری پزشکی، فیزیک پزشکی و رادیوبیولوژی." canonical="/courses/">
+  <Breadcrumb crumbs={[{ name: 'دوره‌ها' }]} />
+  <section class="archive-head">
+    <div class="container">
+      <h1>دوره‌های آموزشی</h1>
+      <p>{courses.length} دوره رایگان در {categories.length} حوزه تخصصی</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="chips" style="margin-bottom:30px">
+        {categories.map(cat => <a class="chip" href={cat.url}>{cat.name} <span class="count">({cat.count})</span></a>)}
+      </div>
+      <div class="grid cols-4">
+        {courses.map(c => <CourseCard course={c} />)}
+      </div>
+    </div>
+  </section>
+</Base>

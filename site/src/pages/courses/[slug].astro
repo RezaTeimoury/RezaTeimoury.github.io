@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import type { Course } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const { courses } = await import('../../lib/data');
+  return courses.map(course => ({
+    // decode on disk: Persian folders; hrefs keep old %XX encoded form (SEO parity)
+    params: { slug: decodeURIComponent(course.slug) },
+    props: { course },
+  }));
+}
+
+const { course } = Astro.props as { course: Course };
+const cat = course.categories[0];
+const crumbs = [
+  { name: 'دوره‌ها', url: '/courses/' },
+  ...(cat ? [{ name: cat.name, url: cat.url }] : []),
+  { name: course.title },
+];
+const lessonsTotal = course.totals?.lessons || (course.nLessons ? `${course.nLessons} درس` : '');
+---
+
+<Base title={course.title} description={course.excerpt} canonical={course.url}>
+  <Breadcrumb crumbs={crumbs} />
+
+  <section class="course-hero">
+    <div class="container course-hero-grid">
+      <div class="thumb">
+        <img src={course.thumb} alt={course.title} width="480" height="270" loading="eager"
+          onerror="this.src='/assets/brand/placeholder.svg'" />
+      </div>
+      <div>
+        <h1>{course.title}</h1>
+        <div class="course-meta">
+          <span class="badge free">رایگان</span>
+          {course.categories.map(c => <a class="badge cat" href={c.url}>{c.name}</a>)}
+          {lessonsTotal && <span class="badge">📚 {lessonsTotal}</span>}
+          {course.totals?.duration && <span class="badge">⏱ {course.totals.duration}</span>}
+        </div>
+        <p class="course-excerpt">{course.excerpt}</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container two-col">
+    <div>
+      <div class="video-box">
+        <span class="icon">🎬</span>
+        <div>
+          <h4>ویدیوهای این دوره</h4>
+          <p>
+            {course.videoUrl
+              ? <a href={course.videoUrl} target="_blank" rel="noopener">مشاهده ویدیوهای دوره در یوتیوب</a>
+              : 'ویدیوهای این دوره به‌زودی روی کانال یوتیوب گالنی منتشر می‌شود.'}
+          </p>
+        </div>
+      </div>
+
+      {course.sections.length > 0 && (
+        <section class="curriculum">
+          <h2 style="font-size:20px;color:var(--dark);margin-bottom:16px">برنامه درسی</h2>
+          {course.sections.map(sec => (
+            <details class="section-box" open={sec.lessons.length <= 3}>
+              <summary>
+                <span>{sec.title}</span>
+                <span class="n">{sec.lessons.length > 0 ? `${sec.lessons.length} درس` : ''}</span>
+              </summary>
+              <div class="lessons">
+                {sec.lessons.map(les => (
+                  <div class="lesson">
+                    <span>
+                      ▶ {les.title}
+                      {les.preview && <span class="free-tag">پیش‌نمایش رایگان</span>}
+                    </span>
+                    {les.duration && <span class="dur">{les.duration}</span>}
+                  </div>
+                ))}
+              </div>
+            </details>
+          ))}
+        </section>
+      )}
+
+      <section class="prose" set:html={course.content} />
+    </div>
+
+    <aside class="side-card">
+      <h4>اطلاعات دوره</h4>
+      <div class="row"><span class="k">وضعیت</span><span class="v">رایگان</span></div>
+      {lessonsTotal && <div class="row"><span class="k">تعداد درس</span><span class="v">{lessonsTotal}</span></div>}
+      {course.totals?.duration && <div class="row"><span class="k">مدت‌زمان</span><span class="v">{course.totals.duration}</span></div>}
+      {course.instructors?.length > 0 && <div class="row"><span class="k">مدرس</span><span class="v">{course.instructors.join('، ')}</span></div>}
+      {course.date && <div class="row"><span class="k">تاریخ انتشار</span><span class="v">{new Date(course.date).toLocaleDateString('fa-IR')}</span></div>}
+    </aside>
+  </div>
+</Base>

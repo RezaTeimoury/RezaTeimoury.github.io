@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import PostCard from '../../components/PostCard.astro';
+import { posts } from '../../lib/data';
+---
+
+<Base title="بلاگ گالنی" description="مقالات و منابع آموزشی علوم پزشکی — تصویربرداری پزشکی، فیزیک پزشکی و رادیوبیولوژی." canonical="/blog/">
+  <Breadcrumb crumbs={[{ name: 'بلاگ' }]} />
+  <section class="archive-head">
+    <div class="container">
+      <h1>بلاگ</h1>
+      <p>{posts.length} مقاله آموزشی</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container grid cols-3">
+      {posts.map(p => <PostCard post={p} />)}
+    </div>
+  </section>
+</Base>

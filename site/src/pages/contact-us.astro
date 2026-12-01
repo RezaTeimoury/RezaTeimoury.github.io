@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<Base title="تماس با ما" description="راه‌های ارتباط با گالنی — مرجع تخصصی علوم پزشکی." canonical="/contact-us/">
+  <Breadcrumb crumbs={[{ name: 'تماس با ما' }]} />
+  <section class="archive-head"><div class="container"><h1>تماس با ما</h1></div></section>
+  <section class="section">
+    <div class="container prose" style="max-width:860px">
+      <p>برای ارتباط با گالنی می‌توانید از راه‌های زیر استفاده کنید:</p>
+      <ul>
+        <li>📧 ایمیل: <a href="mailto:info@galleny.com">info@galleny.com</a></li>
+        <li>💬 تلگرام: کانال گالنی</li>
+        <li>▶️ یوتیوب: کانال یوتیوب گالنی (ویدیوهای آموزشی)</li>
+      </ul>
+      <p>پاسخ‌گویی در اولین فرصت انجام می‌شود.</p>
+    </div>
+  </section>
+</Base>

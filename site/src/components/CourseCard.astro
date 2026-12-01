@@ -1,0 +1,24 @@
+---
+// Course card
+import type { Course } from '../lib/data';
+const { course, showCat = true } = Astro.props as { course: Course; showCat?: boolean };
+const cat = course.categories[0];
+const lessons = course.totals?.lessons || (course.nLessons ? `${course.nLessons} درس` : '');
+const dur = course.totals?.duration || '';
+---
+
+<div class="card">
+  <div class="card-media">
+    <img src={course.thumb} alt={course.title} loading="lazy" width="480" height="270"
+      onerror="this.src='/assets/brand/placeholder.svg'" />
+  </div>
+  <div class="card-body">
+    {showCat && cat && <span class="badge cat">{cat.name}</span>}
+    <h3><a href={course.url}>{course.title}</a></h3>
+    <div class="card-meta">
+      <span class="badge free">رایگان</span>
+      {lessons && <span>📚 {lessons}</span>}
+      {dur && <span>⏱ {dur}</span>}
+    </div>
+  </div>
+</div>

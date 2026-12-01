@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+.venv/
+
+# Build output
+site/dist/
+
+# Raw scraped HTML (large, local-only)
+data/courses_html/
+
+# Logs
+*.log
+
+# OS
+.DS_Store

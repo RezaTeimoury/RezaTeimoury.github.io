@@ -1,0 +1,12 @@
+---
+// Breadcrumb trail
+interface Crumb { name: string; url?: string }
+const { crumbs } = Astro.props as { crumbs: Crumb[] };
+---
+
+<nav class="breadcrumb container" aria-label="مسیر صفحه">
+  <a href="/">خانه</a>
+  {crumbs.map(c => (
+    <span><span class="sep">‹</span>{c.url ? <a href={c.url}>{c.name}</a> : <span>{c.name}</span>}</span>
+  ))}
+</nav>

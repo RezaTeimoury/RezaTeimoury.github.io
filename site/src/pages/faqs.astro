@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { faqs } from '../lib/faqs';
+---
+
+<Base title="سوالات متداول" description="پاسخ پرتکرارترین سوالات درباره دوره‌های آموزشی گالنی." canonical="/faqs/">
+  <Breadcrumb crumbs={[{ name: 'سوالات متداول' }]} />
+  <section class="archive-head"><div class="container"><h1>سوالات متداول</h1></div></section>
+  <section class="section">
+    <div class="container" style="max-width:860px">
+      {faqs.map(f => (
+        <details class="section-box">
+          <summary><span>{f.q}</span></summary>
+          <div class="lessons" style="padding:14px 18px"><p style="font-size:14px">{f.a}</p></div>
+        </details>
+      ))}
+    </div>
+  </section>
+</Base>

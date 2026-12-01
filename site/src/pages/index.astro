@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import { categories, courses, posts, site } from '../lib/data';
+import CourseCard from '../components/CourseCard.astro';
+import PostCard from '../components/PostCard.astro';
+
+const featured = [...courses].sort((a, b) => b.nLessons - a.nLessons).slice(0, 8);
+const latestPosts = [...posts]
+  .sort((a, b) => (a.date < b.date ? 1 : -1))
+  .slice(0, 4);
+---
+
+<Base title="گالنی — مرجع تخصصی علوم پزشکی" description={site.description} canonical="/">
+  <section class="hero">
+    <div class="container">
+      <h1>گالنی؛ مرجع تخصصی <span class="accent">علوم پزشکی</span></h1>
+      <p>
+        همه‌ی دوره‌های آموزشی گالنی در زمینه‌ی تصویربرداری پزشکی، فیزیک پزشکی و رادیوبیولوژی —
+        از امروز به‌صورت <strong>کاملاً رایگان</strong> در دسترس همه‌ی همکاران و دانشجویان.
+      </p>
+      <a class="chip" href="/courses/">مشاهده دوره‌ها ↓</a>
+      <div class="stats">
+        <div class="stat"><b>{courses.length}</b><span>دوره آموزشی</span></div>
+        <div class="stat"><b>{categories.length}</b><span>حوزه تخصصی</span></div>
+        <div class="stat"><b>{posts.length}</b><span>مقاله بلاگ</span></div>
+        <div class="stat"><b>۱۰۰٪</b><span>رایگان</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>حوزه‌های تخصصی</h2>
+        <a href="/courses/">همه دسته‌بندی‌ها</a>
+      </div>
+      <div class="chips">
+        {categories.map(cat => (
+          <a class="chip" href={cat.url}>{cat.name} <span class="count">({cat.count})</span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="container">
+      <div class="section-head">
+        <h2>دوره‌های پرمحتواتر</h2>
+        <a href="/courses/">همه دوره‌ها</a>
+      </div>
+      <div class="grid cols-4">
+        {featured.map(c => <CourseCard course={c} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>از بلاگ</h2>
+        <a href="/blog/">همه مقالات</a>
+      </div>
+      <div class="grid cols-4">
+        {latestPosts.map(p => <PostCard post={p} />)}
+      </div>
+    </div>
+  </section>
+</Base>

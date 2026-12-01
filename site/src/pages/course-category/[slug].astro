@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import CourseCard from '../../components/CourseCard.astro';
+import { courses, categories } from '../../lib/data';
+
+export async function getStaticPaths() {
+  return categories.map(cat => ({
+    params: { slug: decodeURIComponent(cat.slug) },
+    props: { cat },
+  }));
+}
+
+const { cat } = Astro.props as { cat: any };
+const catCourses = courses.filter(c => c.categories.some((x: any) => x.slug === cat.slug));
+const crumbs = [{ name: 'دوره‌ها', url: '/courses/' }, { name: cat.name }];
+---
+
+<Base title={`دوره‌های ${cat.name}`} description={cat.description || `دوره‌های آموزشی رایگان ${cat.name} در گالنی`} canonical={cat.url}>
+  <Breadcrumb crumbs={crumbs} />
+  <section class="archive-head">
+    <div class="container">
+      <h1>{cat.name}</h1>
+      <p>{catCourses.length} دوره رایگان</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="grid cols-4">
+        {catCourses.map(c => <CourseCard course={c} showCat={false} />)}
+      </div>
+    </div>
+  </section>
+</Base>
